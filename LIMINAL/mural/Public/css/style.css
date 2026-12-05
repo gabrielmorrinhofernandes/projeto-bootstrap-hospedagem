@@ -1,0 +1,164 @@
+:root{
+    --parede: #CDBB62;
+    --papel: #E3D690;
+    --carpete: #7A6A3A;
+    --sombra: #9C8A45;
+    --texto: #2B2410;
+
+    --bs-border-radius: 0;
+    --bs-border-radius-lg: 0;
+}
+
+body{
+    background:
+        repeating-linear-gradient(90deg, transparent 0 78px, rgba(0,0,0,.05) 78px 80px),
+        var(--parede);
+    color: var(--texto);
+    font-family: "Times New Roman", Times, serif;
+    line-height: 1.6;
+}
+
+/* Títulos em Imbue */
+h1, h2, h3, h4{
+    font-family: "Imbue", "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: .02em;
+}
+
+h1{ font-size: 3.5rem; }
+h2{ font-size: 2rem; }
+
+/* Textos pequenos continuam em Verdana, mais legível */
+.navbar, .btn, .form-label, .card-header, .card-footer{
+    font-family: Verdana, Tahoma, sans-serif;
+}
+/* Barra do topo */
+.barra{
+    background: var(--sombra);
+    border-bottom: 3px solid var(--texto);
+}
+
+.logo{
+    height: 100px;
+    width: auto;
+}
+
+/* Caixas e cards de papel com sombra dura */
+.caixa, .recado{
+    background: var(--papel);
+    border: 2px solid var(--texto);
+    box-shadow: 6px 6px 0 var(--sombra);
+}
+
+.caixa{
+    padding: 1.5rem;
+}
+
+/* Partes do card do Bootstrap */
+.recado .card-header,
+.recado .card-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    font-size: .85rem;
+}
+
+.recado .card-header{
+    border-bottom: 1px dashed var(--sombra);
+}
+
+.recado .card-footer{
+    border-top: 1px dashed var(--sombra);
+    color: var(--sombra);
+}
+
+.recado-id{
+    color: var(--sombra);
+}
+
+.recado-texto{
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Campos do formulário */
+.form-control{
+    background: #F1E8B8;
+    border: 2px solid var(--texto);
+}
+
+.form-control:focus{
+    background: #F1E8B8;
+    border-color: var(--carpete);
+    box-shadow: 3px 3px 0 var(--carpete);
+}
+
+/* O Bootstrap pinta campos válidos de verde; aqui mantemos neutro */
+.was-validated .form-control:valid,
+.was-validated .form-control:valid:focus{
+    border-color: var(--texto);
+    background-image: none;
+    padding-right: .75rem;
+}
+
+/* Botões */
+.btn-carpete{
+    background: var(--carpete);
+    color: var(--papel);
+    border: 2px solid var(--texto);
+    box-shadow: 3px 3px 0 var(--texto);
+}
+
+.btn-carpete:hover{
+    background: var(--texto);
+    color: var(--papel);
+}
+
+.btn-carpete:active{
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+.btn-apagar{
+    background: transparent;
+    border: 1px solid var(--sombra);
+    color: var(--texto);
+    font-size: .75rem;
+}
+
+.btn-apagar:hover{
+    background: var(--texto);
+    color: var(--papel);
+}
+
+/* Modal */
+.modal-content{
+    background: var(--papel);
+    border: 2px solid var(--texto);
+    box-shadow: 6px 6px 0 var(--sombra);
+}
+
+.modal-header, .modal-footer{
+    border-color: var(--sombra);
+}
+
+/* Carrossel */
+.carousel-inner{
+    /* espaço interno para a sombra dura dos cards não ser cortada */
+    padding: 4px 10px 10px 4px;
+}
+
+.carousel-item .recado{
+    min-height: 220px;
+}
+
+.carousel-item .recado .card-body{
+    font-size: 1.15rem;
+}
+
+.rodape{
+    color: var(--sombra);
+    border-top: 1px dashed var(--sombra);
+}
