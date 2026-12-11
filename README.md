@@ -5,7 +5,7 @@ Um mural de recados anônimos com estética de "espaço liminal". Qualquer visit
 
 Projeto desenvolvido como atividade do curso de programação, com foco em JavaScript (manipulação do DOM e consumo de dados) e Bootstrap (grid e componentes), com um backend simples para aprendizado.
 
-**Site no ar:** _(coloque o link aqui depois de hospedar)_
+**Site no ar:**(https://liminal-p4vd.onrender.com/)
 
 ## Tecnologias
 
