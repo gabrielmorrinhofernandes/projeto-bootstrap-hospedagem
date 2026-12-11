@@ -1,11 +1,11 @@
 
 # Mural Liminal
 
-Um mural de recados anônimos com estética de "espaço liminal" (papel de parede amarelo desbotado, luz fluorescente, bordas retas). Qualquer visitante pode deixar um recado, buscar entre os recados já enviados e navegar por eles em um carrossel.
+Um mural de recados anônimos com estética de "espaço liminal". Qualquer visitante pode deixar um recado, buscar entre os recados já enviados e navegar por eles em um carrossel.
 
 Projeto desenvolvido como atividade do curso de programação, com foco em JavaScript (manipulação do DOM e consumo de dados) e Bootstrap (grid e componentes), com um backend simples para aprendizado.
 
-**Site no ar:** _(coloque o link aqui depois de hospedar)_
+**Site no ar:**(https://liminal-p4vd.onrender.com/)
 
 ## Tecnologias
 
