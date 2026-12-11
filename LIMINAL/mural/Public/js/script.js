@@ -1,3 +1,4 @@
+// Elementos principais da interface usados pelas funções abaixo.
 const lista = document.getElementById("lista-recados");
 const form = document.getElementById("form-recado");
 const inputNome = document.getElementById("nome");
@@ -15,18 +16,22 @@ const controles = document.getElementById("controles");
 const posicao = document.getElementById("posicao");
 new bootstrap.Carousel(elCarrossel, { interval: false, ride: false });
 
+// Guarda a lista completa, o recado selecionado e o total de slides exibidos.
 let todosRecados = [];
 let idParaApagar = null;
 let totalSlides = 0;
 
+// Atualiza o indicador da posição atual do carrossel.
 function atualizarPosicao(indice) {
     posicao.textContent = (indice + 1) + " / " + totalSlides;
 }
 
+// Sincroniza a posição quando o Bootstrap termina a troca de slide.
 elCarrossel.addEventListener("slid.bs.carousel", function (evento) {
     atualizarPosicao(evento.to);
 });
 
+// Busca todos os recados na API e aplica o filtro atual.
 async function carregarRecados() {
     try {
         const resposta = await fetch("/api/recados");
@@ -36,6 +41,8 @@ async function carregarRecados() {
         lista.textContent = "Não foi possível carregar os recados.";
     }
 }
+
+// Registra uma visita (o servidor soma 1) e mostra o total no rodapé
 async function carregarContador() {
     try {
         const resposta = await fetch("/api/contador", { method: "POST" });
@@ -45,6 +52,8 @@ async function carregarContador() {
         console.error("Erro ao carregar o contador:", e);
     }
 }
+
+// Filtra recados pelo nome ou pela mensagem digitada na busca.
 function aplicarFiltro() {
     const termo = inputBusca.value.trim().toLowerCase();
 
@@ -58,11 +67,13 @@ function aplicarFiltro() {
 }
 inputBusca.addEventListener("input", aplicarFiltro);
 
+// Converte o formato retornado pela API para uma data exibida em português.
 function formatarData(texto) {
     const data = new Date(texto.replace(" ", "T") + "Z");
     return data.toLocaleDateString("pt-BR");
 }
 
+// Monta os slides dos recados usando elementos do DOM.
 function mostrarRecados(recados) {
     lista.innerHTML = "";
     totalSlides = recados.length;
@@ -124,7 +135,7 @@ function mostrarRecados(recados) {
     atualizarPosicao(0);
 }
 
-// ---------- Modal de confirmação ----------
+// Abre o modal e guarda o ID do recado que aguarda confirmação para ser apagado
 function pedirConfirmacao(recado) {
     idParaApagar = recado.id;
     modalTexto.textContent =
@@ -133,6 +144,7 @@ function pedirConfirmacao(recado) {
     modal.show();
 }
 
+// Confirma a exclusão, fecha o modal e recarrega a lista.
 botaoConfirmar.addEventListener("click", async function () {
     if (idParaApagar === null) {
         return;
@@ -143,10 +155,12 @@ botaoConfirmar.addEventListener("click", async function () {
     carregarRecados();
 });
 
+// Mostra em tempo real quantos caracteres foram digitados.
 inputMensagem.addEventListener("input", function () {
     contador.textContent = inputMensagem.value.length;
 });
 
+// Valida e envia um novo recado pela API.
 form.addEventListener("submit", async function (evento) {
     evento.preventDefault();
     erro.classList.add("d-none");
@@ -179,5 +193,7 @@ form.addEventListener("submit", async function (evento) {
         erro.classList.remove("d-none");
     }
 });
+
+// Inicializa o contador de visitantes e a lista de recados.
 carregarContador();
 carregarRecados();

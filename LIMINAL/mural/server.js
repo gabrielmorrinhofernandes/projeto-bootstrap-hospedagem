@@ -57,6 +57,7 @@ app.delete("/api/recados/:id", (req, res) => {
   db.prepare("DELETE FROM recados WHERE id = ?").run(Number(req.params.id));
   res.json({ ok: true });
 });
+// Incrementa o contador e retorna o total atualizado
 app.post("/api/contador", (req, res) => {
   db.prepare("UPDATE contador SET total = total + 1").run();
   const total = db.prepare("SELECT total FROM contador WHERE id = 1").get();

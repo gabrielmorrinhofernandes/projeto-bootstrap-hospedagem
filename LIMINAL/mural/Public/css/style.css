@@ -28,11 +28,10 @@ h1, h2, h3, h4{
 h1{ font-size: 3.5rem; }
 h2{ font-size: 2rem; }
 
-/* Textos pequenos continuam em Verdana, mais legível */
 .navbar, .btn, .form-label, .card-header, .card-footer{
     font-family: Verdana, Tahoma, sans-serif;
 }
-/* Barra do topo */
+
 .barra{
     background: var(--sombra);
     border-bottom: 3px solid var(--texto);
@@ -43,7 +42,6 @@ h2{ font-size: 2rem; }
     width: auto;
 }
 
-/* Caixas e cards de papel com sombra dura */
 .caixa, .recado{
     background: var(--papel);
     border: 2px solid var(--texto);
@@ -54,7 +52,6 @@ h2{ font-size: 2rem; }
     padding: 1.5rem;
 }
 
-/* Partes do card do Bootstrap */
 .recado .card-header,
 .recado .card-footer{
     display: flex;
@@ -83,7 +80,6 @@ h2{ font-size: 2rem; }
     overflow-wrap: anywhere;
 }
 
-/* Campos do formulário */
 .form-control{
     background: #F1E8B8;
     border: 2px solid var(--texto);
@@ -95,7 +91,6 @@ h2{ font-size: 2rem; }
     box-shadow: 3px 3px 0 var(--carpete);
 }
 
-/* O Bootstrap pinta campos válidos de verde; aqui mantemos neutro */
 .was-validated .form-control:valid,
 .was-validated .form-control:valid:focus{
     border-color: var(--texto);
@@ -103,7 +98,6 @@ h2{ font-size: 2rem; }
     padding-right: .75rem;
 }
 
-/* Botões */
 .btn-carpete{
     background: var(--carpete);
     color: var(--papel);
@@ -133,7 +127,6 @@ h2{ font-size: 2rem; }
     color: var(--papel);
 }
 
-/* Modal */
 .modal-content{
     background: var(--papel);
     border: 2px solid var(--texto);
@@ -144,9 +137,7 @@ h2{ font-size: 2rem; }
     border-color: var(--sombra);
 }
 
-/* Carrossel */
 .carousel-inner{
-    /* espaço interno para a sombra dura dos cards não ser cortada */
     padding: 4px 10px 10px 4px;
 }
 
