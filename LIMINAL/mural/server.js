@@ -2,9 +2,9 @@ const express = require("express");
 const { DatabaseSync } = require("node:sqlite");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-// Abre (ou cria) o arquivo do banco de dados
+// Abre o arquivo do banco de dados
 const db = new DatabaseSync("database.db");
 
 // Cria a tabela se ainda não existir. O banco gera o ID sozinho.
@@ -14,7 +14,12 @@ db.exec(`
     nome TEXT NOT NULL,
     mensagem TEXT NOT NULL,
     criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  )
+  );
+  CREATE TABLE IF NOT EXISTS contador (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    total INTEGER NOT NULL DEFAULT 0
+  );
+  INSERT OR IGNORE INTO contador (id, total) VALUES (1, 0);
 `);
 
 app.use(express.json());
@@ -52,7 +57,11 @@ app.delete("/api/recados/:id", (req, res) => {
   db.prepare("DELETE FROM recados WHERE id = ?").run(Number(req.params.id));
   res.json({ ok: true });
 });
-
+app.post("/api/contador", (req, res) => {
+  db.prepare("UPDATE contador SET total = total + 1").run();
+  const total = db.prepare("SELECT total FROM contador WHERE id = 1").get();
+  res.json(total);
+});
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });

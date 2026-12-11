@@ -36,7 +36,15 @@ async function carregarRecados() {
         lista.textContent = "Não foi possível carregar os recados.";
     }
 }
-
+async function carregarContador() {
+    try {
+        const resposta = await fetch("/api/contador", { method: "POST" });
+        const { total } = await resposta.json();
+        document.getElementById("contador-visitantes").textContent = String(total).padStart(6, "0");
+    } catch (e) {
+        console.error("Erro ao carregar o contador:", e);
+    }
+}
 function aplicarFiltro() {
     const termo = inputBusca.value.trim().toLowerCase();
 
@@ -171,5 +179,5 @@ form.addEventListener("submit", async function (evento) {
         erro.classList.remove("d-none");
     }
 });
-
+carregarContador();
 carregarRecados();
